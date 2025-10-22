@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useRoutes } from "react-router-dom";
 import routes from "tempo-routes";
 
 // Eager load the Home component
@@ -17,6 +17,7 @@ function App() {
   // For Tempo routes
   if (import.meta.env.VITE_TEMPO === "true") {
     const TempoRoutes = () => useRoutes(routes);
+    return <TempoRoutes />;
   }
 
   return (

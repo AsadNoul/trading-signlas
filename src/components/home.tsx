@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import MarketOverview from "./MarketOverview";
 import CryptoList from "./CryptoList";
 import NewsSection from "./NewsSection";
@@ -16,10 +17,15 @@ function Home() {
             <span className="font-bold text-xl">Crypto X</span>
           </div>
           <div className="ml-auto flex items-center space-x-4">
-            <button className="text-sm font-medium text-primary">Login</button>
-            <button className="bg-primary text-primary-foreground rounded-full px-4 py-2 text-sm font-medium">
+            <Link to="/login" className="text-sm font-medium text-primary">
+              Login
+            </Link>
+            <Link
+              to="/signup"
+              className="bg-primary text-primary-foreground rounded-full px-4 py-2 text-sm font-medium"
+            >
               Sign Up
-            </button>
+            </Link>
           </div>
         </div>
       </header>

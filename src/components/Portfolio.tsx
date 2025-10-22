@@ -67,7 +67,8 @@ const Portfolio = () => {
     (sum, asset) => sum + (asset.value * asset.change24h) / 100,
     0,
   );
-  const totalChangePercent = (totalChange / (totalValue - totalChange)) * 100;
+  const previousValue = totalValue - totalChange;
+  const totalChangePercent = previousValue !== 0 ? (totalChange / previousValue) * 100 : 0;
 
   return (
     <div className="w-full min-h-screen bg-background pb-20">
